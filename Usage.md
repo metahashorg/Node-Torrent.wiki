@@ -33,4 +33,5 @@ curl -X POST --data '{"id":1,"params":{"address":
 		"forged": 100,
 		"hash": "15390397016359630504"
 	}
-}```
+}
+```
