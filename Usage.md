@@ -1,7 +1,7 @@
 **DRAFT**
 
 # fetch-balance
-**Supported on version 0.110**
+**Supported on version 0.110**  
 It returns current balance for the specified in the request address in the network where MHC client runs.
 
 
@@ -13,7 +13,7 @@ It returns current balance for the specified in the request address in the netwo
 2. `received` - amount received
 3. `spent` - amount spent
 
-
+## Example
 ```BASH
 // Request
 curl -X POST --data '{"id":1,"params":{"address": "0x00198d5800883f696e6ddbcd2a299b47e65f2ae468eaee8717"}}' 0.0.0.0:5795/fetch-balance
