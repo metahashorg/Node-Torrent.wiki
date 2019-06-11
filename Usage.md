@@ -12,6 +12,12 @@ It returns current balance for the specified in the request address in the netwo
 1. `address` - wallet address in HEX format
 2. `received` - amount received
 3. `spent` - amount spent
+4. `delegate` - amount delegated from this address
+5. `undelegate ` - amount undelegated from this address (returned to this address)
+
+### calculated fields
+
+1. `currientDelegate` - `delegate` minus `undelegate` (in this example 159150000000 - 158150000000 = 1000000000, in macro units 1000 MHC)
 
 ## Example
 ```BASH
