@@ -17,7 +17,7 @@ It returns current balance for the specified in the request address in the netwo
 
 ### calculated fields
 
-1. `currientDelegate` - `delegate` minus `undelegate` (in this example 159150000000 - 158150000000 = 1000000000, in macro units 1000 MHC)
+1. `currentDelegate` - `delegate` minus `undelegate` (in this example 159150000000 - 158150000000 = 1000000000, in macro units 1000 MHC)
 
 ## Example
 ```BASH
