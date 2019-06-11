@@ -1,10 +1,18 @@
 **DRAFT**
 
 # fetch-balance
+**Supported on version 0.110**
+It returns current balance for the specified in the request address in the network where MHC client runs.
+
 
 ## Parameters
+1. `address` - wallet address in HEX format
 
 ## Returns
+1. `address` - wallet address in HEX format
+2. `received` - amount received
+3. `spent` - amount spent
+
 
 ```BASH
 // Request
