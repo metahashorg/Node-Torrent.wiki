@@ -7,7 +7,7 @@
 # API Reference
 
 ## status
-Метод возвращает текущий статус торрент ноды.
+Method returns the current state of the torrent node. 
 ### Parameters
 none
 ### Returns
@@ -30,7 +30,7 @@ curl -X POST --data '{"id":1,"method":"status"}' 52.221.238.117:5795/status
 ```
 
 ## get-count-blocks
-Метод возвращает количество блоков в блокчейн.
+Method returns the number of blocks in the blockchain.
 ### Parameters
 none
 ### Returns
