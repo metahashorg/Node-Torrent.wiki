@@ -1,25 +1,74 @@
-**DRAFT**
+# API List
 
-# fetch-balance
+* [status](https://github.com/metahashorg/Node-Torrent/wiki/Usage#status)
+* [get-count-blocks](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-count-blocks)
+* [fetch-balance](https://github.com/metahashorg/Node-Torrent/wiki/Usage#fetch-balance)
+
+# API Reference
+
+## status
+Метод возвращает текущий статус торрент ноды.
+### Parameters
+none
+### Returns
+`result` - ok/error
+
+`version` - torrent_node version
+
+`git_hash` - torrent_node git_hash
+### Example
+```shell
+// Request
+curl -X POST --data '{"id":1,"method":"status"}' 52.221.238.117:5795/status
+
+// Result
+{
+	"result": "ok",
+	"version": "0.92",
+	"git_hash": "0c2e3659f2057148e4ac65f35cce655dcb6ef420"
+}
+```
+
+## get-count-blocks
+Метод возвращает количество блоков в блокчейн.
+### Parameters
+none
+### Returns
+`count_blocks` - count blocks
+### Example
+```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-count-blocks"}' 172.104.157.248:5795
+
+// Result
+{
+	"id": 1,
+	"result": {
+		"count_blocks": 929351
+	}
+}
+```
+
+## fetch-balance
 **Supported on version 0.110**  
 It returns current balance for the specified in the request address in the network where MHC client runs.
+### Parameters
+`address` - wallet address in HEX format
+### Returns
+`address` - wallet address in HEX format
 
+`received` - amount received
 
-## Parameters
-1. `address` - wallet address in HEX format
+`spent` - amount spent
 
-## Returns
-1. `address` - wallet address in HEX format
-2. `received` - amount received
-3. `spent` - amount spent
-4. `delegate` - amount delegated from this address
-5. `undelegate ` - amount undelegated from this address (returned to this address)
+`delegate` - amount delegated from this address
 
-### calculated fields
+`undelegate ` - amount undelegated from this address (returned to this address)
 
-1. `currentDelegate` - `delegate` minus `undelegate` (in this example 159150000000 - 158150000000 = 1000000000, in macro units 1000 MHC)
+#### Calculated fields
+`currentDelegate` - `delegate` minus `undelegate` (in this example 159150000000 - 158150000000 = 1000000000, in macro units 1000 MHC)
 
-## Example
+### Example
 ```BASH
 // Request
 curl -X POST --data '{"id":1,"params":{"address": "0x00198d5800883f696e6ddbcd2a299b47e65f2ae468eaee8717"}}' 0.0.0.0:5795/fetch-balance
