@@ -1,6 +1,6 @@
 # Welcome to the Node-Torrent wiki!
 
-This repository contains Node-Torrent, способы его установки, а также все поддерживаемые методы.
+This repository contains Node-Torrent, installation methods as well as all supported methods.
 
 ## Install and Usage
 
