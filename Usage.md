@@ -2,6 +2,7 @@
 
 * [status](https://github.com/metahashorg/Node-Torrent/wiki/Usage#status)
 * [get-count-blocks](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-count-blocks)
+* [get-block-by-hash](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-block-by-hash)
 * [fetch-balance](https://github.com/metahashorg/Node-Torrent/wiki/Usage#fetch-balance)
 
 # API Reference
@@ -19,7 +20,7 @@ none
 ### Example
 ```shell
 // Request
-curl -X POST --data '{"id":1,"method":"status"}' 52.221.238.117:5795/status
+curl -X POST --data '{"id":1,"method":"status"}' IP_torrent:5795/status
 
 // Result
 {
@@ -38,7 +39,7 @@ none
 ### Example
 ```shell
 // Request
-curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-count-blocks"}' 172.104.157.248:5795
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-count-blocks"}' IP_torrent:5795
 
 // Result
 {
@@ -46,6 +47,55 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-count-blocks"}
 	"result": {
 		"count_blocks": 929351
 	}
+}
+```
+
+## get-block-by-hash
+View info on a specified blockchain block by its hash.
+### Parameters
+`hash` - block hash
+
+`type` - type of requested info: full - полный дамп, hashes - только хэши, small - минимум информации о заголовке блока,
+     simple или отсутствует - только заголовок блока.
+
+`countTxs` - Количество транзакций в блоке (работает с type hashes и full)
+
+`beginTx` - Начиная с транзакции (работает с type hashes и full)
+### Example
+```shell
+// Request
+curl -X POST --data '{"id":1,"params":{"hash": "06ba62e00406ab06a069b37b99f7d8788dc1cec11a181571876be61fd1d661a8", "type":"simple"},"method":"get-block-by-hash"}' IP_torrent:5795
+
+// Result
+{"result":
+ {
+  "type":"block",
+  "sign":"890025c6317eb...20c5697ad854f1edf8679f",
+  "hash":"06ba62e00406ab06a069b37b99f7d8788dc1cec11a181571876be61fd1d661a8",
+  "prev_hash":"c439e81a5430273a7b0846f76f9f8886d110775745849a7a9e3e0fd94975389c",
+  "tx_hash":"2d638f5d514b214ffa9d6cacdf4a3387facf5e54075fe4515240433f339aedf2",
+  "number":23,
+  "timestamp":1519810266,
+  "size": 1900,
+  "count_txs": 6324,
+  "signatures": [
+            {
+                "from": "0x0028dd1ca2951fe554ef526d60ff55a64776ee5e033120ca91",
+                "to": "0x0028dd1ca2951fe554ef526d60ff55a64776ee5e033120ca91",
+                "value": 0,
+                "transaction": "7f577af0ee57002d074b8d1c66dd396ddcf956d34db270ace570a3eec67cd690",
+                "data": "4645cff68038971a3016058e8d0256c7b7affea10fc653cc687720723b888ea0",
+                "timestamp": 1541589842,
+                "type": "block",
+                "blockNumber": 0,
+                "signature": "304502203c36d28a2685f90861b52acd0a15f5c7db9715...06e86acb5f",
+                "publickey": "3059301306072a8648ce3d020106082a8...8d5a133e7a1233cccc",
+                "fee": 0,
+                "nonce": 1152,
+                "intStatus": 1,
+                "status": "ok"
+            }]
+ }
 }
 ```
 
