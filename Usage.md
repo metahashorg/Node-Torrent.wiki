@@ -119,6 +119,50 @@ curl -X POST --data '{"id":1,"params":{"hash": "06ba62e00406ab06a069b37b99f7d878
 }
 ```
 
+## get-block-by-number
+View info on a specified blockchain block by its number.
+### Parameters
+`number` - block number
+
+`type` - type of requested info: full - полный дамп, hashes - только хэши, small - минимум информации о заголовке блока,
+     simple или отсутствует - только заголовок блока.
+
+`countTxs` - Количество транзакций в блоке (работает с type hashes и full)
+
+`beginTx` - Начиная с транзакции (работает с type hashes и full)
+### Returns
+`type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+
+`sign` - signature
+
+`hash` - block hash
+
+`prev_hash` - hash of the previous block
+
+`tx_hash` - transaction hash
+
+`number` - block number
+
+`timestamp` - time the block was created in timestamp format 
+### Example
+```shell
+// Request
+curl -X POST --data '{"id":1,"params":{"number": 23, "type":0}}' IP_torrent:5795/get-block-by-number
+
+// Result
+{"result": 
+ {
+"type":"block",
+"sign":"890025c6317eb812548d7085acf13e2c12dfb3e11520c5697ad854f1edf8679f",
+  "hash":"06ba62e00406ab06a069b37b99f7d8788dc1cec11a181571876be61fd1d661a8",
+  "prev_hash":"c439e81a5430273a7b0846f76f9f8886d110775745849a7a9e3e0fd94975389c",
+  "tx_hash":"2d638f5d514b214ffa9d6cacdf4a3387facf5e54075fe4515240433f339aedf2",
+  "number":23,
+  "timestamp":1519810266
+ }
+}
+```
+
 ## fetch-balance
 **Supported on version 0.110**  
 It returns current balance for the specified in the request address in the network where MHC client runs.
