@@ -61,6 +61,26 @@ View info on a specified blockchain block by its hash.
 `countTxs` - Количество транзакций в блоке (работает с type hashes и full)
 
 `beginTx` - Начиная с транзакции (работает с type hashes и full)
+### Returns
+`type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+
+`sign` - signature
+
+`hash` - block hash
+
+`prev_hash` - hash of the previous block
+
+`tx_hash` - transaction hash
+
+`number` - block number
+
+`timestamp` - time the block was created in timestamp format 
+
+`count_txs` - number of transactions in the block
+
+`size` - block size
+
+`signatures` - array of signatures
 ### Example
 ```shell
 // Request
