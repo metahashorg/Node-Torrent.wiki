@@ -5,6 +5,9 @@
 * [get-block-by-hash](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-block-by-hash)
 * [get-block-by-number](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-block-by-number)
 * [get-blocks](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-blocks)
+* [get-dump-block-by-hash](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-dump-block-by-hash)
+* [get-dump-block-by-number](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-dump-block-by-number)
+
 * [fetch-balance](https://github.com/metahashorg/Node-Torrent/wiki/Usage#fetch-balance)
 
 # API Reference
@@ -233,6 +236,36 @@ curl -X POST --data '{"id":1,"params":{"beginBlock": 322, "countBlocks": 10},"me
     }, ...
   ]
 }
+```
+
+## get-dump-block-by-hash
+Getting block dump by its hash.
+### Parameters
+`hash` - block hash
+### Returns
+`dump` - block dump
+### Example
+```shell
+// Request
+curl -X POST --data '{"id":1,"params":{"hash": "1172121c30fa86757a193170966903ef7a3dbb9dcdbad906040730f90465fb82"},"method":"get-dump-block-by-hash"}' IP_torrent:5795
+
+// Result
+{"jsonrpc":"2.0","id":1,"result":{"dump":"0123456789abcdefcead1a5c000000005d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba152164645df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6c1001e954698a8d7d32d491866c19e4ceaab3458696492e96d670100fa6c0900483046022100f443ae752e606fa162dfffc66e7a03788deb38d9c5ba56111bb6a93665de46440221008afa421023f9d93e3037ca3dced2288ba89c62c67875e832a79925e82ab46bb2583056301006072a8648ce3d020106052b8104000a034200047f2c35bdb88d6a1d778322c0604d3dd96eaf83e624f4bd4bbe0aa0d5d84f955e88023886c49294fa6eb080043755e5f895746c1afa3f47e277c30bb9ba013a6d00"}}
+```
+
+## get-dump-block-by-number
+Getting block dump by its number.
+### Parameters
+`number` - block number
+### Returns
+`dump` - block dump
+### Example
+```shell
+// Request
+curl -X POST --data '{"id":1,"params":{"number":7907},"method":"get-dump-block-by-number"}' IP_torrent:5795
+
+// Result
+{"jsonrpc":"2.0","id":1,"result":{"dump":"0123456789abcdefcead1a5c000000005d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba152164645df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6c1001e954698a8d7d32d491866c19e4ceaab3458696492e96d670100fa6c0900483046022100f443ae752e606fa162dfffc66e7a03788deb38d9c5ba56111bb6a93665de46440221008afa421023f9d93e3037ca3dced2288ba89c62c67875e832a79925e82ab46bb2583056301006072a8648ce3d020106052b8104000a034200047f2c35bdb88d6a1d778322c0604d3dd96eaf83e624f4bd4bbe0aa0d5d84f955e88023886c49294fa6eb080043755e5f895746c1afa3f47e277c30bb9ba013a6d00"}}
 ```
 
 ## fetch-balance
