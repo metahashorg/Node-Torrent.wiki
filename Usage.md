@@ -3,6 +3,8 @@
 * [status](https://github.com/metahashorg/Node-Torrent/wiki/Usage#status)
 * [get-count-blocks](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-count-blocks)
 * [get-block-by-hash](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-block-by-hash)
+* [get-block-by-number](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-block-by-number)
+* [get-blocks](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-blocks)
 * [fetch-balance](https://github.com/metahashorg/Node-Torrent/wiki/Usage#fetch-balance)
 
 # API Reference
@@ -152,14 +154,84 @@ curl -X POST --data '{"id":1,"params":{"number": 23, "type":0}}' IP_torrent:5795
 // Result
 {"result": 
  {
-"type":"block",
-"sign":"890025c6317eb812548d7085acf13e2c12dfb3e11520c5697ad854f1edf8679f",
+  "type":"block",
+  "sign":"890025c6317eb812548d7085acf13e2c12dfb3e11520c5697ad854f1edf8679f",
   "hash":"06ba62e00406ab06a069b37b99f7d8788dc1cec11a181571876be61fd1d661a8",
   "prev_hash":"c439e81a5430273a7b0846f76f9f8886d110775745849a7a9e3e0fd94975389c",
   "tx_hash":"2d638f5d514b214ffa9d6cacdf4a3387facf5e54075fe4515240433f339aedf2",
   "number":23,
   "timestamp":1519810266
  }
+}
+```
+
+## get-blocks
+View info о последовательности блоков в блокчейн.
+### Parameters
+`type` - уровень детализации: small - минимум информации о заголовке блока, simple или отсутствует - только заголовок 
+         блока.
+
+`direction` - направление обхода блока: "forward", "backward". По умолчанию "backward".
+
+`countBlocks` - Количество блоков.
+
+`beginBlock` - Начиная с блока.
+
+### Returns
+Список блоков, со следующими параметрами для каждого из них:
+
+`type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+
+`sign` - signature
+
+`hash` - block hash
+
+`prev_hash` - hash of the previous block
+
+`tx_hash` - transaction hash
+
+`number` - block number
+
+`timestamp` - time the block was created in timestamp format 
+
+`count_txs` - number of transactions in the block
+
+`size` - block size
+
+`signatures` - array of signatures
+
+`fileName` - name of the file containing info on the block.
+### Example
+```shell
+// Request
+curl -X POST --data '{"id":1,"params":{"beginBlock": 322, "countBlocks": 10},"method":"get-blocks", "pretty": false}' IP_torrent:5795
+
+// Result
+{
+  "id":1,
+  "result":
+  [
+    {
+      "hash":"736ebb7ef7983a55c653c0dd8e65c3770ff2a8221421cb37775626755779fe6c",
+      "prev_hash":"e2f4dd915425a85356bba3f96af47aaff835bbf96a3ef9e55fa53fc098fc9e08",
+      "tx_hash":"819e8b1241d45a00c77ff19a430f1cd83dc014f0991764c8cf4455bb838293ee",
+      "number":322,
+      "timestamp":1519823663,
+      "count_txs":217173,
+      "size":43216419,
+      "fileName":"./folder/20180228.blk"
+    },
+    {
+      "hash":"68bd7ccb71e1e31ce07443fb332ecff62d006ee384b0896d0ac54836a75217f2",
+      "prev_hash":"736ebb7ef7983a55c653c0dd8e65c3770ff2a8221421cb37775626755779fe6c",
+      "tx_hash":"d6d2b5b8f3fd605d7183d6dce79cdfab26798b288b7b3322f44d1cf027fb8d20",
+      "number":323,
+      "timestamp":1519823669,
+      "count_txs":212309,
+      "size":42248952,
+      "fileName":"./folder/20180228.blk"
+    }, ...
+  ]
 }
 ```
 
