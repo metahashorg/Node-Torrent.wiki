@@ -1,6 +1,7 @@
 # API List
 
 * [status](https://github.com/metahashorg/Node-Torrent/wiki/Usage#status)
+* [getinfo](https://github.com/metahashorg/Node-Torrent/wiki/Usage#getinfo)
 * [get-count-blocks](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-count-blocks)
 * [get-block-by-hash](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-block-by-hash)
 * [get-block-by-number](https://github.com/metahashorg/Node-Torrent/wiki/Usage#get-block-by-number)
@@ -34,6 +35,30 @@ curl -X POST --data '{"id":1,"method":"status"}' IP_torrent:5795/status
 	"git_hash": "0c2e3659f2057148e4ac65f35cce655dcb6ef420"
 }
 ```
+
+## getinfo
+Метод возвращает wallet address.
+### Parameters
+none
+### Returns
+`version` - torrent_node version
+
+`mh_addr` - wallet address
+### Example
+```shell
+// Request
+curl IP_torrent:5795/getinfo
+
+// Result
+{
+  "result":
+  {
+    "version":"0.80",
+    "mh_addr":"0x00ffd4a1bae4e39b1bc5d8d35beaba51d0207ff9ee1b88ac7c"
+  }
+}
+```
+
 
 ## get-count-blocks
 Method returns the number of blocks in the blockchain.
