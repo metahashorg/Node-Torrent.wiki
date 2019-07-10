@@ -37,7 +37,7 @@ curl -X POST --data '{"id":1,"method":"status"}' IP_torrent:5795/status
 ```
 
 ## getinfo
-Метод возвращает wallet address.
+Method returns the wallet address.
 ### Parameters
 none
 ### Returns
