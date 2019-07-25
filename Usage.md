@@ -37,7 +37,7 @@ curl -X POST --data '{"id":1,"method":"status"}' IP_torrent:5795/status
 ```
 
 ## getinfo
-Method returns the wallet address.
+Method returns wallet address.
 ### Parameters
 none
 ### Returns
@@ -85,12 +85,12 @@ View info on a specified blockchain block by its hash.
 ### Parameters
 `hash` - block hash
 
-`type` - type of requested info: full - полный дамп, hashes - только хэши, small - минимум информации о заголовке блока,
-     simple или отсутствует - только заголовок блока.
+`type` - type of requested info: full - full dump, hashes - only hashes, small - min info on the block title, simple or 
+there is not - only block title.
 
-`countTxs` - Количество транзакций в блоке (работает с type hashes и full)
+`countTxs` - the number of transactions in the block (works with type hashes and full)
 
-`beginTx` - Начиная с транзакции (работает с type hashes и full)
+`beginTx` - starting from transaction (works with type hashes and full)
 ### Returns
 `type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
@@ -154,12 +154,11 @@ View info on a specified blockchain block by its number.
 ### Parameters
 `number` - block number
 
-`type` - type of requested info: full - полный дамп, hashes - только хэши, small - минимум информации о заголовке блока,
-     simple или отсутствует - только заголовок блока.
+`type` - type of requested info: full - full dump, hashes - only hashes, small - min info on the block title, simple or there is not - only block title.
 
-`countTxs` - Количество транзакций в блоке (работает с type hashes и full)
+`countTxs` - the number of transactions in the block (works with type hashes and full)
 
-`beginTx` - Начиная с транзакции (работает с type hashes и full)
+`beginTx` - starting from transaction (works with type hashes and full)
 ### Returns
 `type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
@@ -194,19 +193,18 @@ curl -X POST --data '{"id":1,"params":{"number": 23, "type":0}}' IP_torrent:5795
 ```
 
 ## get-blocks
-View info о последовательности блоков в блокчейн.
+View info the sequence of blocks in the blockchain.
 ### Parameters
-`type` - уровень детализации: small - минимум информации о заголовке блока, simple или отсутствует - только заголовок 
-         блока.
+`type` - detail level: small - min info on the block title, simple or there is not - only block title.
 
-`direction` - направление обхода блока: "forward", "backward". По умолчанию "backward".
+`direction` - block bypass direction: "forward", "backward".  "backward" by default.
 
-`countBlocks` - Количество блоков.
+`countBlocks` - the number of blocks.
 
-`beginBlock` - Начиная с блока.
+`beginBlock` - starting from block.
 
 ### Returns
-Список блоков, со следующими параметрами для каждого из них:
+List of blocks with the following params for each one:
 
 `type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
