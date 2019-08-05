@@ -86,7 +86,7 @@ View info on a specified blockchain block by its hash.
 `hash` - block hash
 
 `type` - type of requested info: full - full dump, hashes - only hashes, small - min info on the block title, simple or 
-there is not - only block title.
+there is not - only block title. InfrastructureTorrent supports only such types as: small, simple or empty type(unspecified)
 
 `countTxs` - the number of transactions in the block (works with type hashes and full)
 
@@ -154,7 +154,7 @@ View info on a specified blockchain block by its number.
 ### Parameters
 `number` - block number
 
-`type` - type of requested info: full - full dump, hashes - only hashes, small - min info on the block title, simple or there is not - only block title.
+`type` - type of requested info: full - full dump, hashes - only hashes, small - min info on the block title, simple or there is not - only block title. InfrastructureTorrent supports only such types as: small, simple or empty type (unspecified).
 
 `countTxs` - the number of transactions in the block (works with type hashes and full)
 
