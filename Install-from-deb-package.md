@@ -6,4 +6,4 @@ In order to run Infrastructure torrent node you have to do the following:
 3. `dpkg -i NAME OF THE FILE` (NAME OF THE FILE - the deb package’s current name , for v 1.0: `mh-torrent_1.0.deb`)
 4. `cd /opt/mh-torrent`
 5. `wget https://raw.githubusercontent.com/metahashorg/Node-Torrent/ubuntu18/pre_compiled/config.conf`
-6. `./torrent.sh ./config.conf`
+6. `./torrent ./config.conf`
