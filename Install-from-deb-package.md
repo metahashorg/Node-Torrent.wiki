@@ -8,7 +8,7 @@ In order to run torrent node you have to do the following:
 5. `wget https://raw.githubusercontent.com/metahashorg/Node-Torrent/ubuntu18/pre_compiled/config.conf`
 6. `./torrent ./config.conf`
 
-To run torrent, you have to add the file containing your private key to the folder containing torrent (`/opt/mh-torrent`). The file’s name must be as follows: `yourkey-mhc.raw.prv`. Сlick [here](https://metahash.readme.io/docs/server-setup-faq#section-where-to-get-the-private-keys-proxy_key) for information about where to get the private key. 
+To run torrent, you have to add the file containing your private key to the folder containing torrent (`/opt/mh-torrent`). The file’s name must be as follows: `yourkey.raw.prv`. Сlick [here](https://metahash.readme.io/docs/server-setup-faq#section-where-to-get-the-private-keys-proxy_key) for information about where to get the private key. 
 
 Example: `0x007ff2d508be12392be5a381ca07b55c8fd02d09192a9b5cf4-mhc.raw.prv`
 
